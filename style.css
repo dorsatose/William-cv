@@ -1,10 +1,11 @@
 /* ---------- Colors and fonts ---------- */
 :root {
-  --bg: #1b1530;        /* deep purple background */
-  --text: #b3a9cc;      /* normal text, lavender grey */
-  --bright: #f1ecff;    /* headings, soft white */
-  --accent: #f472b6;    /* pink for links and highlights */
-  --gold: #fbbf24;      /* gold, used in the name */
+  --bg: #0d1517;        /* deep ink, almost black with a hint of teal */
+  --text: #9db0ad;      /* normal text, cool grey */
+  --bright: #eef3f1;    /* headings, soft white */
+  --accent: #e3a062;    /* copper for links and highlights */
+  --gold: #f6d7a7;      /* light sand, used in the name */
+  --teal: #5ccfbf;      /* cool teal, used in the name */
 
   --title-font: "Fraunces", Georgia, serif;          /* elegant font for big titles */
   --text-font: "Manrope", system-ui, sans-serif;      /* clean font for normal text */
@@ -24,7 +25,7 @@ body {
   z-index: 0;
 }
 
-::selection { background: var(--accent); color: var(--bg); }   /* pink when you select text */
+::selection { background: var(--accent); color: var(--bg); }   /* copper when you select text */
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -128,7 +129,7 @@ ul { margin: 0; padding-left: 18px; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .tags span {
-  background: rgba(244, 114, 182, 0.12);
+  background: rgba(227, 160, 98, 0.12);
   color: var(--accent);
   border-radius: 999px;
   padding: 2px 12px;
@@ -155,9 +156,9 @@ footer { font-size: 14px; }
   opacity: 0.22;
   animation: drift 26s ease-in-out infinite alternate;
 }
-.aurora span:nth-child(1) { background: #a855f7; top: -15%; left: -10%; }
-.aurora span:nth-child(2) { background: #f472b6; bottom: -20%; right: -10%; animation-duration: 32s; }
-.aurora span:nth-child(3) { background: #f59e0b; top: 40%; left: 35%; opacity: 0.08; animation-duration: 40s; }
+.aurora span:nth-child(1) { background: #0f766e; top: -15%; left: -10%; }
+.aurora span:nth-child(2) { background: #1e3a8a; bottom: -20%; right: -10%; animation-duration: 32s; }
+.aurora span:nth-child(3) { background: #e3a062; top: 40%; left: 35%; opacity: 0.08; animation-duration: 40s; }
 @keyframes drift {
   to { transform: translate(12vw, 8vh) scale(1.15); }
 }
@@ -170,7 +171,7 @@ body::before {
   pointer-events: none;
   z-index: -1;
   background: radial-gradient(600px at var(--x, 50%) var(--y, 30%),
-              rgba(168, 85, 247, 0.15), transparent 80%);
+              rgba(92, 207, 191, 0.10), transparent 80%);
 }
 
 /* 3. Grain: a very light paper-like texture on top, like printed posters */
@@ -184,9 +185,9 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* 4. The name shines with moving pink, purple and gold */
+/* 4. The name shines with moving copper, sand and teal */
 h1 {
-  background: linear-gradient(90deg, var(--accent), #c084fc, var(--gold), var(--accent));
+  background: linear-gradient(90deg, var(--accent), var(--gold), var(--teal), var(--accent));
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
