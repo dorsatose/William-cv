@@ -91,6 +91,52 @@ ul { margin: 0; padding-left: 18px; }
 
 footer { font-size: 14px; }
 
+/* ---------- Special effects ---------- */
+
+/* 1. A soft purple light that follows the mouse.
+      script.js tells CSS where the mouse is (--x and --y). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;   /* you can still click through it */
+  z-index: -1;
+  background: radial-gradient(600px at var(--x, 50%) var(--y, 30%),
+              rgba(168, 85, 247, 0.18), transparent 80%);
+}
+body { position: relative; z-index: 0; }
+
+/* 2. The name is painted with a moving pink-purple-gold color. */
+h1 {
+  background: linear-gradient(90deg, #f472b6, #c084fc, #fbbf24, #f472b6);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 8s linear infinite;
+}
+@keyframes shine {
+  to { background-position: 300% 0; }
+}
+
+/* 3. Jobs light up when you point at them. */
+.job {
+  padding: 16px;
+  margin-left: -16px;
+  border-radius: 10px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.job:hover {
+  background: rgba(241, 236, 255, 0.04);
+  box-shadow: inset 0 1px 0 rgba(241, 236, 255, 0.08);
+}
+.job:hover h4 { color: var(--accent); }
+
+/* People who turn off animation in their settings get a still name. */
+@media (prefers-reduced-motion: reduce) {
+  h1 { animation: none; }
+}
+
 /* ---------- Phone view: one column ---------- */
 @media (max-width: 800px) {
   .page { flex-direction: column; gap: 0; }
