@@ -1,21 +1,30 @@
-/* ---------- Colors and basic text ---------- */
+/* ---------- Colors and fonts ---------- */
 :root {
   --bg: #1b1530;        /* deep purple background */
   --text: #b3a9cc;      /* normal text, lavender grey */
   --bright: #f1ecff;    /* headings, soft white */
   --accent: #f472b6;    /* pink for links and highlights */
+  --gold: #fbbf24;      /* gold, used in the name */
+
+  --title-font: "Fraunces", Georgia, serif;          /* elegant font for big titles */
+  --text-font: "Manrope", system-ui, sans-serif;      /* clean font for normal text */
 }
 
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }   /* menu clicks glide instead of jumping */
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--text-font);
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.7;
+  position: relative;
+  z-index: 0;
 }
+
+::selection { background: var(--accent); color: var(--bg); }   /* pink when you select text */
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -39,26 +48,67 @@ a:hover { text-decoration: underline; }
   flex-direction: column;
 }
 
-main {
-  width: 60%;
-  padding: 80px 0;
-}
+main { width: 60%; padding: 80px 0; }
 
 /* ---------- Left side ---------- */
-h1 { color: var(--bright); font-size: 44px; line-height: 1.1; margin: 0; }
-h2 { color: var(--bright); font-size: 20px; font-weight: 500; margin: 12px 0; }
-.tagline { max-width: 320px; }
+h1 {
+  font-family: var(--title-font);
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin: 0;
+}
 
-nav { display: flex; flex-direction: column; gap: 10px; margin-top: 48px; }
+h2 { color: var(--bright); font-size: 20px; font-weight: 500; margin: 16px 0; }
+
+/* The changing word ("Software Engineer", "AI Builder" ...) */
+#typed {
+  font-family: var(--title-font);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+#typed::after {               /* blinking line, like a text cursor */
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -2px;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.tagline { max-width: 340px; }
+
+/* Menu: a line in front of each word that grows for the section you are reading */
+nav { display: flex; flex-direction: column; gap: 6px; margin-top: 48px; }
 nav a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   color: var(--text);
   text-transform: uppercase;
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 2px;
+  padding: 6px 0;
 }
-nav a:hover { color: var(--bright); text-decoration: none; }
+nav a::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.3s;
+}
+nav a:hover, nav a.active { color: var(--bright); text-decoration: none; }
+nav a:hover::before, nav a.active::before { width: 64px; }
 
-.links { margin-top: auto; display: flex; gap: 20px; }
+.contact { margin-top: auto; }
+.phone { display: inline-block; color: var(--bright); font-size: 15px; margin-bottom: 8px; }
+.links { display: flex; gap: 20px; }
 
 /* ---------- Right side ---------- */
 section { margin-bottom: 96px; }
@@ -66,13 +116,13 @@ section { margin-bottom: 96px; }
 h3 {
   color: var(--bright);
   text-transform: uppercase;
-  font-size: 14px;
-  letter-spacing: 2px;
+  font-size: 13px;
+  letter-spacing: 3px;
 }
 
-.job { display: flex; gap: 24px; margin-bottom: 40px; }
-.date { width: 110px; flex-shrink: 0; margin: 4px 0 0; font-size: 13px; text-transform: uppercase; }
-h4 { color: var(--bright); margin: 0; font-size: 17px; }
+.job { display: flex; gap: 24px; margin-bottom: 24px; }
+.date { width: 110px; flex-shrink: 0; margin: 4px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+h4 { color: var(--bright); margin: 0; font-size: 17px; font-weight: 700; transition: color 0.2s; }
 .place { margin: 0 0 8px; font-size: 14px; }
 ul { margin: 0; padding-left: 18px; }
 
@@ -83,48 +133,74 @@ ul { margin: 0; padding-left: 18px; }
   border-radius: 999px;
   padding: 2px 12px;
   font-size: 13px;
+  font-weight: 500;
 }
 
 .skills { display: grid; grid-template-columns: 110px 1fr; gap: 10px 24px; margin: 0; }
-.skills dt { color: var(--bright); font-weight: 600; }
+.skills dt { color: var(--bright); font-weight: 700; }
 .skills dd { margin: 0; }
 
 footer { font-size: 14px; }
 
 /* ---------- Special effects ---------- */
 
-/* 1. A soft purple light that follows the mouse.
-      script.js tells CSS where the mouse is (--x and --y). */
+/* 1. Colored lights drifting slowly behind everything */
+.aurora { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+.aurora span {
+  position: absolute;
+  width: 45vmax;
+  height: 45vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.22;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(1) { background: #a855f7; top: -15%; left: -10%; }
+.aurora span:nth-child(2) { background: #f472b6; bottom: -20%; right: -10%; animation-duration: 32s; }
+.aurora span:nth-child(3) { background: #f59e0b; top: 40%; left: 35%; opacity: 0.08; animation-duration: 40s; }
+@keyframes drift {
+  to { transform: translate(12vw, 8vh) scale(1.15); }
+}
+
+/* 2. A soft light that follows the mouse (script.js gives the position) */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  pointer-events: none;   /* you can still click through it */
+  pointer-events: none;
   z-index: -1;
   background: radial-gradient(600px at var(--x, 50%) var(--y, 30%),
-              rgba(168, 85, 247, 0.18), transparent 80%);
+              rgba(168, 85, 247, 0.15), transparent 80%);
 }
-body { position: relative; z-index: 0; }
 
-/* 2. The name is painted with a moving pink-purple-gold color. */
+/* 3. Grain: a very light paper-like texture on top, like printed posters */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 4. The name shines with moving pink, purple and gold */
 h1 {
-  background: linear-gradient(90deg, #f472b6, #c084fc, #fbbf24, #f472b6);
+  background: linear-gradient(90deg, var(--accent), #c084fc, var(--gold), var(--accent));
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   animation: shine 8s linear infinite;
 }
-@keyframes shine {
-  to { background-position: 300% 0; }
-}
+@keyframes shine { to { background-position: 300% 0; } }
 
-/* 3. Jobs light up when you point at them. */
+/* 5. Jobs light up when you point at them */
 .job {
   padding: 16px;
   margin-left: -16px;
-  border-radius: 10px;
-  transition: background 0.2s, box-shadow 0.2s;
+  border-radius: 12px;
+  transition: background 0.25s, box-shadow 0.25s;
 }
 .job:hover {
   background: rgba(241, 236, 255, 0.04);
@@ -132,18 +208,38 @@ h1 {
 }
 .job:hover h4 { color: var(--accent); }
 
-/* People who turn off animation in their settings get a still name. */
+/* 6. Opening animation: the left side slides in, one piece after another */
+.intro { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+h2.intro       { animation-delay: 0.15s; }
+.tagline.intro { animation-delay: 0.3s; }
+nav.intro      { animation-delay: 0.45s; }
+.contact.intro { animation-delay: 0.6s; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+}
+
+/* 7. Sections fade up when you scroll to them (script.js adds "visible") */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1);
+}
+.js .reveal.visible { opacity: 1; transform: none; }
+
+/* People who turn off animation in their settings get a calm page */
 @media (prefers-reduced-motion: reduce) {
-  h1 { animation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
 }
 
 /* ---------- Phone view: one column ---------- */
 @media (max-width: 800px) {
   .page { flex-direction: column; gap: 0; }
   .side, main { width: 100%; }
-  .side { position: static; height: auto; padding: 48px 0 0; }
+  .side { position: static; height: auto; padding: 56px 0 0; }
+  h1 { font-size: 44px; }
   nav { display: none; }   /* on a phone you just scroll */
-  .links { margin-top: 24px; }
+  .contact { margin-top: 24px; }
   main { padding-top: 48px; }
   .job { flex-direction: column; gap: 4px; }
 }

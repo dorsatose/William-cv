@@ -5,28 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>William Nordberg</title>
   <meta name="description" content="William Nordberg – software engineer and technical lead in Stockholm.">
+  <!-- Fonts from Google Fonts: Fraunces for big titles, Manrope for text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Colored lights that drift slowly in the background -->
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
   <div class="page">
 
     <!-- LEFT SIDE: stays in place on big screens -->
     <header class="side">
-      <h1>William Nordberg</h1>
-      <h2>Technical Lead &amp; Software Engineer</h2>
-      <p class="tagline">I build full-stack AI products, from the first user interview to running them in production.</p>
+      <h1 class="intro">William Nordberg</h1>
+      <h2 class="intro">Technical Lead &amp; <em id="typed">Software Engineer</em></h2>
+      <p class="tagline intro">I build full-stack AI products, from the first user interview to running them in production.</p>
 
-      <nav>
+      <nav class="intro">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
       </nav>
 
-      <div class="links">
-        <a href="https://github.com/williamnordberg">GitHub</a>
-        <a href="https://linkedin.com/in/william-nordberg">LinkedIn</a>
-        <a href="mailto:william.nordberg3@gmail.com">Email</a>
+      <div class="contact intro">
+        <a class="phone" href="tel:+46735690626">+46 73 569 06 26</a>
+        <div class="links">
+          <a href="https://github.com/williamnordberg">GitHub</a>
+          <a href="https://linkedin.com/in/william-nordberg">LinkedIn</a>
+          <a href="mailto:william.nordberg3@gmail.com">Email</a>
+        </div>
       </div>
     </header>
 
