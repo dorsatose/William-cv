@@ -227,10 +227,68 @@ nav.intro      { animation-delay: 0.45s; }
 }
 .js .reveal.visible { opacity: 1; transform: none; }
 
+/* ---------- Let's connect: appears at the end when you scroll down ---------- */
+.connect { padding: 8px 0 24px; }
+.connect-title {
+  font-family: var(--title-font);
+  color: var(--bright);
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.15;
+  margin: 16px 0 20px;
+}
+.connect-title span { display: block; }
+.connect-text { margin: 0 0 32px; max-width: 420px; }
+
+.connect-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 30px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+  background-size: 200% 100%;
+  color: var(--bg);
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  overflow: hidden;
+  animation: shine 4s linear infinite, glow 2.4s ease-in-out infinite;
+  transition: transform 0.2s;
+}
+.connect-button:hover { transform: translateY(-2px); text-decoration: none; }
+.connect-button .arrow { display: inline-block; transition: transform 0.2s; }
+.connect-button:hover .arrow { transform: translateX(5px); }
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(227, 160, 98, 0.45); }
+  50%      { box-shadow: 0 0 0 14px rgba(227, 160, 98, 0); }
+}
+
+/* When the section comes into view, the lines rise one after another, then the button pops in */
+.js .connect .connect-title span,
+.js .connect .connect-text,
+.js .connect .connect-button {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(6px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1), filter 0.8s ease;
+}
+.js .connect .connect-button { transform: scale(0.85); }
+.js .connect.visible .connect-title span,
+.js .connect.visible .connect-text,
+.js .connect.visible .connect-button { opacity: 1; transform: none; filter: none; }
+.js .connect.visible .connect-title span:nth-child(1) { transition-delay: 0.15s; }
+.js .connect.visible .connect-title span:nth-child(2) { transition-delay: 0.35s; }
+.js .connect.visible .connect-title span:nth-child(3) { transition-delay: 0.55s; }
+.js .connect.visible .connect-text   { transition-delay: 0.8s; }
+.js .connect.visible .connect-button { transition-delay: 1.05s; }
+.js .connect.visible .connect-button:hover { transform: translateY(-2px); transition-delay: 0s; }
+
 /* People who turn off animation in their settings get a calm page */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .js .connect .connect-title span, .js .connect .connect-text, .js .connect .connect-button { opacity: 1; transform: none; filter: none; }
 }
 
 /* ---------- Phone view: one column ---------- */
